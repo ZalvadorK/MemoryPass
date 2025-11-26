@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MemoryPass — Gestor de contraseñas local</title>
+  <meta name="description" content="SimplePass: gestor de contraseñas local y offline (MVP)" />
+  <!-- Enlaza CSS en style.css -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pantalla de bloqueo / contraseña maestra -->
+  <div id="lock-screen" class="overlay">
+    <div class="card">
+      <h1>MemoryPass</h1>
+      <p>Introduce tu contraseña maestra para desbloquear tu bóveda.</p>
+      <input id="master-password-input" type="password" placeholder="Contraseña maestra" aria-label="Contraseña maestra" />
+      <div class="row">
+        <button id="unlock-btn" type="button">Desbloquear</button>
+        <button id="setup-btn" type="button">Configurar contraseña maestra</button>
+      </div>
+      <small id="lock-msg" class="muted"></small>
+    </div>
+  </div>
+
+  <!-- App principal -->
+  <header class="header">
+    <div class="container">
+      <h2>MemoryPass</h2>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Buscar por servicio o usuario..." aria-label="Buscar" />
+        <button id="add-entry-btn" type="button">Añadir</button>
+        <button id="export-btn" type="button" title="Exportar bóveda encriptada">Exportar</button>
+        <button id="import-btn" type="button" title="Importar bóveda encriptada">Importar</button>
+        <button id="lock-btn" type="button" title="Bloquear">Bloquear</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app" aria-live="polite">
+    <section>
+      <h3>Contraseñas guardadas</h3>
+      <table id="vault-table" class="table" aria-describedby="table-desc">
+        <caption id="table-desc"></caption>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+            <th>Notas</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Filas añadidas por JavaScript -->
+        </tbody>
+      </table>
+      <p id="empty-msg" class="muted">Aún no hay contraseñas. Usa "Añadir" para crear tu primera contraseña.</p>
+    </section>
+  </main>
+
+  <!-- Modal / formulario para Añadir / Editar entrada -->
+  <div id="entry-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+    <div class="card">
+      <h3 id="entry-modal-title">Nueva entrada</h3>
+      <form id="entry-form">
+        <label>
+          Servicio
+          <input id="entry-service" name="service" type="text" required placeholder="Ej. Gmail" />
+        </label>
+        <label>
+          Usuario
+          <input id="entry-username" name="username" type="text" required placeholder="Ej. usuario@gmail.com" />
+        </label>
+        <label>
+          Contraseña
+          <input id="entry-password" name="password" type="text" required placeholder="Contraseña" />
+        </label>
+        <label>
+          Notas (opcional)
+          <textarea id="entry-notes" name="notes" rows="3" placeholder="Notas, URL, etc."></textarea>
+        </label>
+
+        <div class="row">
+          <button id="save-entry-btn" type="submit">Guardar</button>
+          <button id="cancel-entry-btn" type="button">Cancelar</button>
+        </div>
+      </form>
+      <small class="muted">Las contraseñas se cifrarán en el navegador con la contraseña maestra.</small>
+    </div>
+  </div>
+
+  <!-- Plantilla para una fila (oculta; clonaremos desde JS) -->
+  <template id="row-template">
+    <tr>
+      <td class="cell-service"></td>
+      <td class="cell-username"></td>
+      <td class="cell-password">••••••••</td>
+      <td class="cell-notes"></td>
+      <td class="cell-actions">
+        <button class="show-password-btn" title="Mostrar contraseña">Mostrar</button>
+        <button class="edit-btn" title="Editar">Editar</button>
+        <button class="delete-btn" title="Eliminar">Eliminar</button>
+      </td>
+    </tr>
+  </template>
+
+
+  <!-- Enlaza el JavaScript -->
+  <script src="app.js" defer></script>
+</body>
+</html>
