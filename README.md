@@ -29,10 +29,9 @@ Aplicación sencilla que permite guardar y administrar contraseñas utilizando c
 ## Estructura del proyecto
 MemoryPass/
 │
-├── src/
-│   ├── app.js            # Lógica principal (cifrado, almacenamiento, UI)
-│   ├── index.html        # Interfaz principal de la aplicación
-│   └── style.css         # Estilos visuales del proyecto
+├── app.js            # Lógica principal (cifrado, almacenamiento, UI)
+├── index.html        # Interfaz principal de la aplicación
+├── style.css         # Estilos visuales del proyecto
 │
 ├── README.md             # Documentación principal del proyecto
 └── LICENSE               # Licencia del software libre (MIT por defecto)
@@ -46,3 +45,4 @@ Este proyecto está bajo la Licencia MIT. Consulta el archivo `LICENSE` para obt
 
 ## Contribuciones
 ¡Te invito a contribuir a este proyecto! Si tienes alguna idea, mejora de seguridad, sugerencia de UI o funcionalidad, abre un issue o envía un pull request.
+
